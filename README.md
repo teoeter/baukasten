@@ -136,7 +136,7 @@ The factory did not change. No agent had to call a skill, and no one wrote code 
 - **Not a replacement for skills.** A package still ships skills. FGC adds the part that a skill cannot say: where in the loop the package applies.
 - **Not a runtime guardrail.** FGC checks the artifacts of a step. It does not check each tool call of an agent.
 - **Not a skill evaluator.** FGC does not test the quality of a skill.
-- **Not a workflow engine.** FGC says what an agent loads for a step and what checks the result. It does not start the agent, and it does not control how loops repeat. The engine in this repository has a separate command for that work, `factory produce`. This command is not part of the format.
+- **Not a workflow engine.** FGC says what an agent loads for a step and what checks the result. It does not start the agent, and it does not control how loops repeat.
 - **Not a way to change the shape of the factory.** A package extends the steps that exist. It does not add steps or loops.
 
 ## Status
@@ -147,9 +147,8 @@ The factory did not change. No agent had to call a skill, and no one wrote code 
 | Contract schema | Available |
 | Reference engine | In development |
 | Example package for specifications as code | Available |
-| Runner that starts an agent for each step with `claude -p` (`factory produce`) | Available. Not part of the format |
 | Component type `approval`, for the decision of a person at a gate | Available |
-| Example packages `go-tdd` and `sign-off`, example workspace `examples/shop/` | Available |
+| Example packages `go-tdd` and `sign-off` | Available |
 
 These questions are open:
 
@@ -159,7 +158,6 @@ These questions are open:
 
 ## Learn more
 
-- [Run the factory with a package](docs/run-the-factory.md)
 - [Pattern and format reference](docs/federated-gate-contracts.md)
 - [Contract schema](schemas/contract.schema.yaml)
-- [Design specification](docs/superpowers/specs/2026-12-16-factory-contracts-design.md)
+- [Factory schema](schemas/factory.schema.yaml)

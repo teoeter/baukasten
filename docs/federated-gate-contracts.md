@@ -234,4 +234,4 @@ The first row is the example package in this repository. The other two are illus
 
 ## Status
 
-`v1alpha1`, draft. The format may change. The design and its open risks are recorded in the [design spec](superpowers/specs/2026-12-16-factory-contracts-design.md).
+`v1alpha1`, draft. The format may change.

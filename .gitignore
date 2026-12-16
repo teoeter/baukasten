@@ -41,3 +41,15 @@ bin/
 
 # Runs and approvals that `factory produce` and `factory approve` record in a workspace
 .factory/
+
+# Factory implementation: kept in the working copy, not published
+cmd/
+internal/
+go.mod
+go.sum
+schemas/schemas.go
+schemas/runner.schema.yaml
+examples/
+PLAN.md
+docs/run-the-factory.md
+docs/superpowers/
