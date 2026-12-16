@@ -1,6 +1,6 @@
 # Software Factory Components
 
-**Build a modular software factory. The factory defines the steps. The packages add the components.**
+**Build a modular enterprise ready software factory. The factory defines the steps. The packages add the components.**
 
 This project lets an enterprise build its software factory from packages. One team defines the loops and steps of the factory. Other teams publish packages. Each installed package extends the steps that it names with its components: skills and instructions that the agent gets for the work, and validators and judges that check the result at the gate after the work.
 
