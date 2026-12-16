@@ -51,5 +51,8 @@ schemas/schemas.go
 schemas/runner.schema.yaml
 examples/
 PLAN.md
+
+# Sample specs written in this workspace: kept locally, not published
+/specs/
 docs/run-the-factory.md
 docs/superpowers/
