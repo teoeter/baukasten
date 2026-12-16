@@ -1,0 +1,67 @@
+lockfile_version: '1'
+generated_at: '2026-12-16T20:03:25.274750+00:00'
+apm_version: 0.27.0
+dependencies:
+- repo_url: _local/spec-as-code
+  name: spec-as-code
+  version: 0.1.0
+  package_type: apm_package
+  deployed_files:
+  - .claude/skills/spec-as-code
+  - .claude/skills/spec-as-code/SKILL.md
+  - .claude/skills/spec-as-code/templates/actor.md
+  - .claude/skills/spec-as-code/templates/business-rule.md
+  - .claude/skills/spec-as-code/templates/use-case.md
+  deployed_file_hashes:
+    .claude/skills/spec-as-code/SKILL.md: sha256:45204d0a9f8695e120c6500c36ca1c0d4aebbff196c6d49d9e6f00040995c1e0
+    .claude/skills/spec-as-code/templates/actor.md: sha256:990254e046846298738386242655c9ce2198e652669f107f9303c0352dc66484
+    .claude/skills/spec-as-code/templates/business-rule.md: sha256:69cb202ce0bf0d01c6567d5fc8565a6be2a3f6a984214ee76e52c69a2053e631
+    .claude/skills/spec-as-code/templates/use-case.md: sha256:7806b23d2f6d9a49bb0c6259e9454eb50f3837c8a06599615deb7cf020048e83
+  source: local
+  local_path: ./packages/spec-as-code
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec-as-code
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/spec-as-code
+  active_owner: ./packages/spec-as-code
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec-as-code/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/spec-as-code
+  active_owner: ./packages/spec-as-code
+  content_hash: sha256:45204d0a9f8695e120c6500c36ca1c0d4aebbff196c6d49d9e6f00040995c1e0
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec-as-code/templates/actor.md
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/spec-as-code
+  active_owner: ./packages/spec-as-code
+  content_hash: sha256:990254e046846298738386242655c9ce2198e652669f107f9303c0352dc66484
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec-as-code/templates/business-rule.md
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/spec-as-code
+  active_owner: ./packages/spec-as-code
+  content_hash: sha256:69cb202ce0bf0d01c6567d5fc8565a6be2a3f6a984214ee76e52c69a2053e631
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec-as-code/templates/use-case.md
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/spec-as-code
+  active_owner: ./packages/spec-as-code
+  content_hash: sha256:7806b23d2f6d9a49bb0c6259e9454eb50f3837c8a06599615deb7cf020048e83

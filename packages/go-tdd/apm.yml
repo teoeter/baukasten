@@ -1,0 +1,3 @@
+name: go-tdd
+version: 0.1.0
+description: Turn specifications into tested Go code. Extends a software factory's plan, implement and verify steps with instructions and checks the plan and the code at its gates through a Federated Gate Contract.

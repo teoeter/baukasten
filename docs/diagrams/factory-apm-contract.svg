@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 1280 934" width="1280" height="934" role="img" aria-labelledby="fac-title fac-desc">
+  <title id="fac-title">An APM package extends a step of a software factory and attaches its checks to the gates</title>
+  <desc id="fac-desc">Bottom: a software factory with an outer loop (specify, plan, build, review, release, observe) whose build step is an inner loop (implement, verify, refine). Top left: the APM package spec-as-code, containing a skill, a checks folder with one sub-folder per check (two validators, two judges) and a contract.yaml. The contract declares the skill and the four checks as components and has three entries under extends, one per step it extends: the first gives the skill to the outer specify step and attaches the validators to its gate, the second attaches the validators to the inner verify gate, the third attaches the judges to the outer review gate. Top right: the abbreviated contract specification that contract.yaml implements.</desc>
+
+  <defs>
+    <filter id="card-shadow" x="-5%" y="-8%" width="110%" height="122%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#101828" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#98A2B3"/></marker>
+    <marker id="arr-inner" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#C97A10"/></marker>
+    <marker id="arr-outer" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2E5FE6"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0E8C7F"/></marker>
+  </defs>
+
+  <style>
+    text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #101828; font-size: 13px; }
+    .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .code { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; white-space: pre; }
+    .code.hk { font-size: 11px; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; fill: #667085; }
+    .title { font-size: 24px; font-weight: 650; letter-spacing: -0.01em; }
+    .cap { font-size: 10.5px; font-weight: 650; letter-spacing: 0.11em; fill: #667085; }
+    .sm { font-size: 11px; fill: #667085; }
+    .mu { fill: #667085; }
+    .step { font-size: 13px; font-weight: 600; }
+    .istep { font-size: 12.5px; font-weight: 600; }
+    .plus { font-size: 10.5px; font-weight: 700; fill: #0E8C7F; }
+    .card { fill: #FFFFFF; stroke: #E4E7EC; stroke-width: 1; }
+    .well { fill: #F8FAFC; stroke: #E4E7EC; stroke-width: 1; }
+    .chip { fill: #FFFFFF; stroke: #CDD3DB; stroke-width: 1.25; }
+    .obox { fill: #FFFFFF; stroke: #C9D3E8; stroke-width: 1.25; }
+    .ibox { fill: #FFFFFF; stroke: #EBCF9D; stroke-width: 1.25; }
+    .slot { fill: #FFFFFF; stroke: #B8C0CC; stroke-width: 1.25; }
+    .teal { fill: #0E8C7F; }
+    .amber { fill: #A85A05; }
+    .blue { fill: #2E5FE6; }
+  </style>
+
+  <rect width="1280" height="934" fill="#F5F6F8"/>
+
+  <!-- heading -->
+  <text x="40" y="42" class="eyebrow">FEDERATED GATE CONTRACTS (FGC)</text>
+  <text x="40" y="76" class="title">Any team's package can extend the factory's steps and attach checks to their gates</text>
+
+  <!-- ============ APM package ============ -->
+  <rect class="card" x="40" y="110" width="890" height="400" rx="18" filter="url(#card-shadow)"/>
+
+  <!-- package glyph -->
+  <polygon points="78,124 92,132 92,148 78,156 64,148 64,132" fill="#E9F7F5" stroke="#0E8C7F" stroke-width="1.6" stroke-linejoin="round"/>
+  <polyline points="64,132 78,140 92,132" fill="none" stroke="#0E8C7F" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="78" y1="140" x2="78" y2="156" stroke="#0E8C7F" stroke-width="1.6"/>
+  <text x="106" y="146" style="font-size:19px;font-weight:650">spec-as-code</text>
+  <rect x="246" y="128" width="100" height="24" rx="12" fill="#E9F7F5"/>
+  <text x="296" y="144" text-anchor="middle" class="teal" style="font-size:11px;font-weight:600">APM package</text>
+  <text x="906" y="145" text-anchor="end" class="mono mu">apm.yml · 0.1.0</text>
+  <line x1="64" y1="170" x2="906" y2="170" stroke="#E4E7EC"/>
+
+  <!-- skill -->
+  <text x="64" y="197" class="cap">SKILL</text>
+  <rect class="well" x="64" y="206" width="282" height="58" rx="10"/>
+  <text x="78" y="230" class="mono">.apm/skills/spec-as-code/SKILL.md</text>
+  <text x="78" y="250" class="sm">Guides the agent that writes the specs</text>
+
+  <!-- checks folder: one sub-folder per check -->
+  <path d="M72,282 H140 Q147,282 150,288 L157,302 H336 Q346,302 346,312 V430 Q346,440 336,440 H74 Q64,440 64,430 V290 Q64,282 72,282 Z" fill="#F8FAFC" stroke="#D5DBE3" stroke-width="1.25" stroke-linejoin="round"/>
+  <text x="78" y="297" class="mono" style="font-weight:700">checks/</text>
+  <text x="346" y="296" text-anchor="end" class="sm">one folder per check</text>
+
+  <path d="M78,318 h5 l2,2.5 h7 v8.5 h-14 z" fill="#E7EAEE" stroke="#98A2B3" stroke-linejoin="round"/>
+  <text x="100" y="328" class="mono">use-case-template/</text>
+  <text x="316" y="328" text-anchor="end" class="sm">validator</text>
+  <circle cx="331" cy="324" r="4" fill="#D9820F"/>
+  <line x1="78" y1="338" x2="334" y2="338" stroke="#E4E7EC"/>
+
+  <path d="M78,346 h5 l2,2.5 h7 v8.5 h-14 z" fill="#E7EAEE" stroke="#98A2B3" stroke-linejoin="round"/>
+  <text x="100" y="356" class="mono">rule-references/</text>
+  <text x="316" y="356" text-anchor="end" class="sm">validator</text>
+  <circle cx="331" cy="352" r="4" fill="#D9820F"/>
+  <line x1="78" y1="366" x2="334" y2="366" stroke="#E4E7EC"/>
+
+  <path d="M78,374 h5 l2,2.5 h7 v8.5 h-14 z" fill="#E7EAEE" stroke="#98A2B3" stroke-linejoin="round"/>
+  <text x="100" y="384" class="mono">business-wording/</text>
+  <text x="316" y="384" text-anchor="end" class="sm">judge</text>
+  <circle cx="331" cy="380" r="4" fill="#2E5FE6"/>
+  <line x1="78" y1="394" x2="334" y2="394" stroke="#E4E7EC"/>
+
+  <path d="M78,402 h5 l2,2.5 h7 v8.5 h-14 z" fill="#E7EAEE" stroke="#98A2B3" stroke-linejoin="round"/>
+  <text x="100" y="412" class="mono">actor-consistency/</text>
+  <text x="316" y="412" text-anchor="end" class="sm">judge</text>
+  <circle cx="331" cy="408" r="4" fill="#2E5FE6"/>
+
+  <text x="64" y="466" class="sm">A validator is a program. A judge is a rubric</text>
+  <text x="64" y="482" class="sm">that a model scores the artifacts against.</text>
+
+  <!-- contract.yaml -->
+  <rect x="358" y="186" width="560" height="300" rx="12" fill="#FBFCFD" stroke="#D5DBE3" stroke-width="1.25"/>
+  <text x="372" y="212" class="mono" style="font-weight:700">contract.yaml</text>
+  <text x="904" y="212" text-anchor="end" class="sm">each entry extends one step</text>
+  <text x="372" y="240" class="code"><tspan class="teal" style="font-weight:600">components:</tspan><tspan class="mu">  # the skill and the four checks, defined once</tspan></text>
+  <text x="372" y="262" class="code teal" style="font-weight:600">extends:</text>
+
+  <!-- entry 1: extends outer / specify at both ends -->
+  <rect x="370" y="274" width="172" height="154" rx="10" fill="#EEF3FF" stroke="#C8D6FB"/>
+  <text class="code hk" x="379" y="298">- loop: <tspan class="blue" style="font-weight:700">outer</tspan></text>
+  <text class="code hk" x="379" y="316">  step: <tspan class="blue" style="font-weight:700">specify</tspan></text>
+  <text class="code hk" x="379" y="334">  with:</text>
+  <text class="code hk" x="379" y="352">    - <tspan class="teal" style="font-weight:700">spec-as-code</tspan></text>
+  <text class="code hk" x="379" y="370">    - use-case-template</text>
+  <text class="code hk" x="379" y="388">    - rule-references</text>
+  <text class="code hk" x="379" y="406">  on_fail: block</text>
+
+  <!-- entry 2: inner / verify -->
+  <rect x="552" y="274" width="172" height="136" rx="10" fill="#FFF6E8" stroke="#F0D5A6"/>
+  <text class="code hk" x="561" y="298">- loop: <tspan class="amber" style="font-weight:700">inner</tspan></text>
+  <text class="code hk" x="561" y="316">  step: <tspan class="amber" style="font-weight:700">verify</tspan></text>
+  <text class="code hk" x="561" y="334">  with:</text>
+  <text class="code hk" x="561" y="352">    - use-case-template</text>
+  <text class="code hk" x="561" y="370">    - rule-references</text>
+  <text class="code hk" x="561" y="388">  on_fail: block</text>
+
+  <!-- entry 3: outer / review -->
+  <rect x="734" y="274" width="172" height="136" rx="10" fill="#EEF3FF" stroke="#C8D6FB"/>
+  <text class="code hk" x="743" y="298">- loop: <tspan class="blue" style="font-weight:700">outer</tspan></text>
+  <text class="code hk" x="743" y="316">  step: <tspan class="blue" style="font-weight:700">review</tspan></text>
+  <text class="code hk" x="743" y="334">  with:</text>
+  <text class="code hk" x="743" y="352">    - business-wording</text>
+  <text class="code hk" x="743" y="370">    - actor-consistency</text>
+  <text class="code hk" x="743" y="388">  on_fail: block</text>
+
+  <!-- ============ specification ============ -->
+  <rect class="card" x="1010" y="110" width="230" height="400" rx="18" filter="url(#card-shadow)"/>
+  <text x="1028" y="143" style="font-size:15px;font-weight:650">FGC specification</text>
+  <text x="1028" y="161" class="mono mu" style="font-size:10.5px">schemas/contract.schema.yaml</text>
+  <line x1="1028" y1="174" x2="1222" y2="174" stroke="#E4E7EC"/>
+  <text class="code teal" x="1028" y="200" style="font-weight:600">components:</text>
+  <text class="code" x="1028" y="218">  &lt;id&gt;:</text>
+  <text class="code" x="1028" y="236">    type: skill</text>
+  <text class="code" x="1028" y="254">        | instruction</text>
+  <text class="code" x="1028" y="272">        | validator | judge</text>
+  <text class="code" x="1028" y="290">    artifacts: [glob, …]</text>
+  <text class="code" x="1028" y="308">    run:   <tspan class="mu"># if validator</tspan></text>
+  <text class="code" x="1028" y="326">    judge: <tspan class="mu"># if judge</tspan></text>
+  <text class="code teal" x="1028" y="352" style="font-weight:600">extends:</text>
+  <text class="code" x="1028" y="370">  - loop: &lt;loop id&gt;</text>
+  <text class="code" x="1028" y="388">    step: &lt;step id&gt;</text>
+  <text class="code" x="1028" y="406">    with: [&lt;id&gt;, …]</text>
+  <text class="code" x="1028" y="424">    on_fail: block | warn</text>
+  <rect x="1028" y="462" width="88" height="22" rx="11" fill="#F2F4F7"/>
+  <text x="1072" y="477" text-anchor="middle" class="sm">abbreviated</text>
+
+  <!-- contract implements the specification -->
+  <line x1="918" y1="210" x2="1006" y2="210" stroke="#0E8C7F" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-teal)"/>
+  <text x="964" y="201" text-anchor="middle" class="teal" style="font-size:11px;font-weight:600">implements</text>
+
+  <!-- ============ factory (drawn 54 px lower than its own coordinates) ============ -->
+  <g transform="translate(0,54)">
+    <rect class="card" x="40" y="556" width="1200" height="290" rx="18" filter="url(#card-shadow)"/>
+    <text x="190" y="592" class="cap blue">OUTER LOOP<tspan class="sm" dx="10" style="letter-spacing:0;font-weight:400">per change · human-paced</tspan></text>
+
+    <!-- legend -->
+    <text x="634" y="592" class="plus">+ skill</text>
+    <text x="678" y="592" class="sm">loaded for the step</text>
+    <polygon class="slot" points="952,581 959,588 952,595 945,588"/>
+    <text x="966" y="592" class="sm">open gate</text>
+    <polygon points="1044,581 1051,588 1044,595 1037,588" fill="#101828"/>
+    <text x="1058" y="592" class="sm">gate with checks</text>
+
+    <!-- outer feedback -->
+    <path d="M1121,718 V796 Q1121,806 1111,806 H173 Q163,806 163,796 V723" fill="none" stroke="#2E5FE6" stroke-width="1.6" stroke-opacity="0.75" marker-end="url(#arr-outer)"/>
+    <text x="642" y="827" text-anchor="middle" class="sm">feedback: what is observed becomes the next change</text>
+
+    <!-- outer steps -->
+    <rect x="107" y="662" width="112" height="56" rx="12" fill="#EEF3FF" stroke="#2E5FE6" stroke-width="1.75"/><text class="step" x="163" y="689" text-anchor="middle">specify</text><text class="plus" x="163" y="706" text-anchor="middle">+ skill</text>
+    <rect class="obox" x="249" y="662" width="112" height="56" rx="12"/><text class="step" x="305" y="695" text-anchor="middle">plan</text>
+    <rect x="781" y="662" width="112" height="56" rx="12" fill="#EEF3FF" stroke="#2E5FE6" stroke-width="1.75"/><text class="step" x="837" y="695" text-anchor="middle">review</text>
+    <rect class="obox" x="923" y="662" width="112" height="56" rx="12"/><text class="step" x="979" y="695" text-anchor="middle">release</text>
+    <rect class="obox" x="1065" y="662" width="112" height="56" rx="12"/><text class="step" x="1121" y="695" text-anchor="middle">observe</text>
+
+    <!-- build = inner loop -->
+    <rect x="391" y="628" width="360" height="138" rx="14" fill="#FFFBF3" stroke="#F0D5A6" stroke-width="1.25"/>
+    <text x="407" y="652" class="cap amber">INNER LOOP</text>
+    <text x="735" y="652" text-anchor="end" class="sm">build · per task</text>
+    <rect class="ibox" x="407" y="666" width="92" height="48" rx="10"/><text class="istep" x="453" y="694" text-anchor="middle">implement</text>
+    <rect x="525" y="666" width="92" height="48" rx="10" fill="#FFF1D9" stroke="#D9820F" stroke-width="1.75"/><text class="istep" x="571" y="694" text-anchor="middle">verify</text>
+    <rect class="ibox" x="643" y="666" width="92" height="48" rx="10"/><text class="istep" x="689" y="694" text-anchor="middle">refine</text>
+    <path d="M689,714 V732 Q689,740 681,740 H461 Q453,740 453,732 V719" fill="none" stroke="#D9820F" stroke-width="1.6" marker-end="url(#arr-inner)"/>
+    <text x="571" y="757" text-anchor="middle" class="sm">repeat until the gates pass</text>
+
+    <!-- flow arrows -->
+    <line x1="221" y1="690" x2="246" y2="690" stroke="#98A2B3" stroke-width="1.5" marker-end="url(#arr-flow)"/>
+    <line x1="363" y1="690" x2="388" y2="690" stroke="#98A2B3" stroke-width="1.5" marker-end="url(#arr-flow)"/>
+    <line x1="753" y1="690" x2="778" y2="690" stroke="#98A2B3" stroke-width="1.5" marker-end="url(#arr-flow)"/>
+    <line x1="895" y1="690" x2="920" y2="690" stroke="#98A2B3" stroke-width="1.5" marker-end="url(#arr-flow)"/>
+    <line x1="1037" y1="690" x2="1062" y2="690" stroke="#98A2B3" stroke-width="1.5" marker-end="url(#arr-flow)"/>
+    <line x1="501" y1="690" x2="522" y2="690" stroke="#D9820F" stroke-width="1.5" marker-end="url(#arr-inner)"/>
+    <line x1="619" y1="690" x2="640" y2="690" stroke="#D9820F" stroke-width="1.5" marker-end="url(#arr-inner)"/>
+
+    <!-- gates: open -->
+    <polygon class="slot" points="305,655 312,662 305,669 298,662"/>
+    <polygon class="slot" points="979,655 986,662 979,669 972,662"/>
+    <polygon class="slot" points="1121,655 1128,662 1121,669 1114,662"/>
+    <polygon class="slot" points="453,659 460,666 453,673 446,666"/>
+    <polygon class="slot" points="689,659 696,666 689,673 682,666"/>
+  </g>
+
+  <!-- ============ extends: contract to steps ============ -->
+  <path d="M456,432 V520 Q456,528 448,528 H171 Q163,528 163,536 V705" fill="none" stroke="#2E5FE6" stroke-width="2" marker-end="url(#arr-outer)"/>
+  <line x1="571" y1="414" x2="571" y2="709" stroke="#D9820F" stroke-width="2" marker-end="url(#arr-inner)"/>
+  <line x1="837" y1="414" x2="837" y2="705" stroke="#2E5FE6" stroke-width="2" marker-end="url(#arr-outer)"/>
+  <circle cx="456" cy="428" r="4.5" fill="#FFFFFF" stroke="#2E5FE6" stroke-width="2"/>
+  <circle cx="571" cy="410" r="4.5" fill="#FFFFFF" stroke="#D9820F" stroke-width="2"/>
+  <circle cx="837" cy="410" r="4.5" fill="#FFFFFF" stroke="#2E5FE6" stroke-width="2"/>
+
+  <rect x="90" y="564" width="146" height="26" rx="13" fill="#FFFFFF" stroke="#2E5FE6" stroke-width="1.25"/>
+  <text x="163" y="581" text-anchor="middle" class="blue" style="font-size:11px;font-weight:600">extends outer / specify</text>
+  <rect x="498" y="548" width="146" height="26" rx="13" fill="#FFFFFF" stroke="#D9820F" stroke-width="1.25"/>
+  <text x="571" y="565" text-anchor="middle" class="amber" style="font-size:11px;font-weight:600">extends inner / verify</text>
+  <rect x="764" y="548" width="146" height="26" rx="13" fill="#FFFFFF" stroke="#2E5FE6" stroke-width="1.25"/>
+  <text x="837" y="565" text-anchor="middle" class="blue" style="font-size:11px;font-weight:600">extends outer / review</text>
+
+  <!-- gates: with checks -->
+  <polygon points="163,708 171,716 163,724 155,716" fill="#2E5FE6" stroke="#FFFFFF" stroke-width="1.5"/>
+  <polygon points="571,712 579,720 571,728 563,720" fill="#D9820F" stroke="#FFFFFF" stroke-width="1.5"/>
+  <polygon points="837,708 845,716 837,724 829,716" fill="#2E5FE6" stroke="#FFFFFF" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,66 @@
+# Federated Gate Contract for the spec-as-code package.
+# Specification: schemas/contract.schema.yaml (fgc/v1alpha1)
+apiVersion: fgc/v1alpha1
+kind: Contract
+package: spec-as-code
+
+# What this package contributes. A skill lives in .apm/skills/<id>/, a check
+# in checks/<id>/.
+components:
+  spec-as-code:
+    type: skill
+    description: How to write use cases, business rules and actors as files.
+
+  use-case-template:
+    type: validator
+    description: Every use case follows the template.
+    artifacts: ["specs/use-cases/*.md"]
+    run:
+      exec: [go, run, ./checks/use-case-template]
+
+  rule-references:
+    type: validator
+    description: Every business rule a use case cites is defined exactly once.
+    artifacts: ["specs/use-cases/*.md", "specs/business-rules/*.md"]
+    run:
+      exec: [go, run, ./checks/rule-references]
+
+  business-wording:
+    type: judge
+    description: Specs are written in business language, free of implementation terms.
+    artifacts: ["specs/**/*.md"]
+    judge:
+      rubric: checks/business-wording/rubric.md
+      threshold: 0.8
+
+  actor-consistency:
+    type: judge
+    description: Actors are defined once and named the same way everywhere.
+    artifacts: ["specs/**/*.md"]
+    judge:
+      rubric: checks/actor-consistency/rubric.md
+      threshold: 0.8
+
+# Which steps this package extends, and with which components.
+extends:
+  # The specify step writes the specs. Its agent gets the skill before the
+  # work starts, and the step's gate checks the structure of the result.
+  - loop: outer
+    step: specify
+    with: [spec-as-code, use-case-template, rule-references]
+    on_fail: block
+
+  # Fast, deterministic checks run every time the inner loop verifies its work.
+  # A change that touches no specs has nothing to check here, so an empty
+  # artifact set is skipped. At outer/specify it fails, by default.
+  - loop: inner
+    step: verify
+    with: [use-case-template, rule-references]
+    on_fail: block
+    on_empty: skip
+
+  # Model-scored checks run once per change, at the outer review gate.
+  - loop: outer
+    step: review
+    with: [business-wording, actor-consistency]
+    on_fail: block

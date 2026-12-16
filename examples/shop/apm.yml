@@ -1,0 +1,15 @@
+name: shop
+version: 0.1.0
+description: An example software factory that turns a change request into specs, a plan and tested Go code, and waits for a person before release.
+# Which agent platforms APM deploys skills to.
+targets:
+- claude
+dependencies:
+  apm:
+  # Writes the specs and checks them.
+  - ../../packages/spec-as-code
+  # Plans, implements and verifies the code.
+  - ../../packages/go-tdd
+  # Asks a person before release. Remove this line to run the factory dark.
+  - ../../packages/sign-off
+  mcp: []

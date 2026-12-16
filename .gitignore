@@ -32,3 +32,12 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# APM dependencies: `apm install` restores them from apm.lock.yaml
+apm_modules/
+
+# Built engine: go build -o bin/factory ./cmd/factory
+bin/
+
+# Runs and approvals that `factory produce` and `factory approve` record in a workspace
+.factory/

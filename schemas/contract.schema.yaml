@@ -1,0 +1,285 @@
+# Federated Gate Contracts (FGC): contract specification
+#
+# JSON Schema (draft 2020-12) written in YAML. It describes the contract.yaml
+# file an APM package places at its root to extend the steps of a predefined
+# software factory. `components` declares what the package contributes: skills
+# and instructions for a step's work, validators, judges and approvals for a
+# step's gate.
+# `extends` names the steps the package extends and the components each step
+# gets.
+#
+# The schema covers structure. Five rules need the surrounding project or the
+# type of a referenced component, and are checked by the host instead. This
+# list is the canonical one; the design specification and the pattern
+# reference repeat it.
+#   1. Every id in extends[].with is defined under components.
+#   2. package equals the name in the package's apm.yml.
+#   3. judge.rubric points to a file inside the package.
+#   4. Every skill and instruction under components is one the package ships.
+#   5. on_fail and on_empty appear only on an entry of extends whose `with`
+#      names at least one validator, judge or approval.
+
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: urn:fgc:schema:contract:v1alpha1
+title: Federated Gate Contract
+description: >-
+  Declares how a package extends the steps of a software factory. Components
+  are defined once under `components`. Each entry in `extends` extends the
+  step at one (loop, step) address `with` a list of components. The type of
+  a component decides where it acts: a skill or an instruction is loaded
+  before the step's work, a validator or a judge runs at the gate after it.
+
+type: object
+additionalProperties: false
+required: [apiVersion, kind, package, components, extends]
+
+properties:
+  apiVersion:
+    description: Version of the FGC format this contract is written against.
+    const: fgc/v1alpha1
+
+  kind:
+    const: Contract
+
+  package:
+    description: Name of the APM package that ships this contract. Must equal `name` in its apm.yml.
+    $ref: "#/$defs/name"
+
+  components:
+    description: >-
+      Everything this package contributes to a factory, keyed by component
+      id. A component is a skill, an instruction, a validator or a judge.
+    type: object
+    minProperties: 1
+    propertyNames:
+      $ref: "#/$defs/name"
+    additionalProperties:
+      $ref: "#/$defs/component"
+
+  extends:
+    description: >-
+      The steps this package extends. Each object extends one step. Several
+      objects may address the same step; the host merges them.
+    type: array
+    minItems: 1
+    items:
+      $ref: "#/$defs/extension"
+
+$defs:
+  id:
+    description: >-
+      Id of a loop or a step. Lower-case identifier with digits and hyphens,
+      starting with a letter.
+    type: string
+    pattern: "^[a-z][a-z0-9-]*$"
+
+  name:
+    description: >-
+      Name of a package, or id of a component. Lower-case letters, digits,
+      dots, underscores and hyphens. The id of a skill or an instruction is
+      its name in the package, so component ids follow the same pattern.
+    type: string
+    pattern: "^[a-z0-9][a-z0-9._-]*$"
+
+  component:
+    description: >-
+      One component. A skill and an instruction are guidance for the step's
+      work and carry no further fields: the id `<id>` resolves to
+      `.apm/skills/<id>/SKILL.md` or `.apm/instructions/<id>.instructions.md`
+      in the package root. A validator and a judge are checks for the step's
+      gate. A validator is deterministic code and must carry `artifacts` and
+      `run`. A judge is an LLM scoring against a rubric and must carry
+      `artifacts` and `judge`. An approval is the sign-off of a person on
+      the files that `artifacts` selects and must carry `artifacts` only. The
+      host asks for it after every validator and judge passed, binds it to
+      the content of those files, and never lets an agent record it.
+    type: object
+    additionalProperties: false
+    required: [type]
+    properties:
+      type:
+        enum: [skill, instruction, validator, judge, approval]
+      description:
+        description: >-
+          One sentence on what the component does: what a skill or an
+          instruction teaches, or what a check guarantees.
+        type: string
+        minLength: 1
+      artifacts:
+        description: >-
+          For a validator, a judge or an approval only. Glob patterns, relative to the
+          workspace root, selecting the files the check reads. `*` matches within one path segment and `**`
+          across segments. A pattern cannot be absolute and cannot contain a
+          `..` segment, so a check reads files of the workspace only. The
+          check reads the union of what its patterns match. What happens when
+          that set is empty is decided by `on_empty` of the entry in `extends`.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+          not:
+            pattern: "^/|(^|/)\\.\\.(/|$)"
+      run:
+        $ref: "#/$defs/run"
+      judge:
+        $ref: "#/$defs/judge"
+    allOf:
+      - if:
+          required: [type]
+          properties:
+            type:
+              enum: [skill, instruction]
+        then:
+          properties:
+            artifacts: false
+            run: false
+            judge: false
+      - if:
+          required: [type]
+          properties:
+            type:
+              const: validator
+        then:
+          required: [artifacts, run]
+          properties:
+            judge: false
+      - if:
+          required: [type]
+          properties:
+            type:
+              const: judge
+        then:
+          required: [artifacts, judge]
+          properties:
+            run: false
+      - if:
+          required: [type]
+          properties:
+            type:
+              const: approval
+        then:
+          required: [artifacts]
+          properties:
+            run: false
+            judge: false
+
+  run:
+    description: How to execute a validator.
+    type: object
+    additionalProperties: false
+    required: [exec]
+    properties:
+      exec:
+        description: >-
+          Command and arguments, run with the package root as working
+          directory. The host writes a JSON request to stdin and reads a JSON
+          verdict from stdout.
+        type: array
+        minItems: 1
+        items:
+          type: string
+          minLength: 1
+      timeout_seconds:
+        description: Seconds before the host stops the validator and records an error.
+        type: integer
+        minimum: 1
+        default: 60
+
+  judge:
+    description: How to run a judge.
+    type: object
+    additionalProperties: false
+    required: [rubric]
+    properties:
+      rubric:
+        description: Path to the rubric file, relative to the package root.
+        type: string
+        minLength: 1
+      threshold:
+        description: Lowest score, from 0 to 1, at which the check passes.
+        type: number
+        minimum: 0
+        maximum: 1
+        default: 0.8
+      model:
+        description: Model the judge backend should use. Omit for the backend's default.
+        type: string
+        minLength: 1
+
+  extension:
+    description: >-
+      Extends the step at one (loop, step) address with components of this
+      package.
+    type: object
+    additionalProperties: false
+    required: [loop, step, with]
+    properties:
+      loop:
+        description: Id of the factory loop.
+        $ref: "#/$defs/id"
+      step:
+        description: Id of the step within that loop. This is the step the entry extends.
+        $ref: "#/$defs/id"
+      with:
+        description: >-
+          Ids of components, defined under `components`, that this step gets.
+          The host loads the skills and instructions before the step starts,
+          for this step only, and runs the validators, judges and approvals at the
+          step's gate.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: "#/$defs/name"
+      on_fail:
+        description: >-
+          `block` fails the gate when any validator or judge in `with` fails,
+          and holds it while an approval in `with` is missing.
+          `warn` reports the findings and lets the gate pass. Allowed only
+          when `with` names at least one validator, judge or approval.
+        enum: [block, warn]
+        default: block
+      on_empty:
+        description: >-
+          What the gate does with a validator, a judge or an approval in `with` when its
+          artifact patterns match no file. `fail` fails the check without
+          running it: use it at the step that must have produced the files.
+          `skip` reports the check as skipped and does not fail the gate: use
+          it where the files may rightly be absent. Allowed only when `with`
+          names at least one validator, judge or approval.
+        enum: [fail, skip]
+        default: fail
+
+examples:
+  - apiVersion: fgc/v1alpha1
+    kind: Contract
+    package: spec-as-code
+    components:
+      spec-as-code:
+        type: skill
+      use-case-template:
+        type: validator
+        artifacts: ["specs/use-cases/*.md"]
+        run:
+          exec: [go, run, ./checks/use-case-template]
+      business-wording:
+        type: judge
+        artifacts: ["specs/**/*.md"]
+        judge:
+          rubric: checks/business-wording/rubric.md
+          threshold: 0.8
+    extends:
+      - loop: outer
+        step: specify
+        with: [spec-as-code, use-case-template]
+        on_fail: block
+      - loop: inner
+        step: verify
+        with: [use-case-template]
+        on_fail: block
+      - loop: outer
+        step: review
+        with: [business-wording]
+        on_fail: block

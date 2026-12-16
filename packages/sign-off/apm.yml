@@ -1,0 +1,3 @@
+name: sign-off
+version: 0.1.0
+description: Require the sign-off of a person before a change is released. Extends a software factory's release step with an approval check through a Federated Gate Contract. Uninstall it to run the factory without a person.

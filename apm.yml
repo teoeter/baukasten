@@ -1,0 +1,10 @@
+name: software-factory-components
+version: 0.1.0
+description: A modular software factory. Installed APM packages extend its steps and gates through Federated Gate Contracts (FGC).
+# Which agent platforms APM deploys skills to.
+targets:
+- claude
+dependencies:
+  apm:
+  - ./packages/spec-as-code
+  mcp: []

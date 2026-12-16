@@ -1,0 +1,21 @@
+# Federated Gate Contract for the sign-off package.
+# Specification: schemas/contract.schema.yaml (fgc/v1alpha1)
+apiVersion: fgc/v1alpha1
+kind: Contract
+package: sign-off
+
+components:
+  # An approval is given by a person with `factory approve`. It covers the
+  # files below as they are at that moment: when one changes, the gate asks
+  # again.
+  release-sign-off:
+    type: approval
+    description: A person confirms that this change may be released.
+    artifacts: ["specs/**/*.md", "plans/*.md", "app/**/*.go"]
+
+extends:
+  # The release gate holds the run until the sign-off is there. The factory
+  # asks for it only after every validator and judge at this gate passed.
+  - loop: outer
+    step: release
+    with: [release-sign-off]
