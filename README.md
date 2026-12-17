@@ -1,14 +1,23 @@
-# Software Factory Components
+# Baukasten
 
-**Build a modular enterprise ready software factory. The factory defines the steps. The packages add the components.**
+**Build a modular enterprise ready software factory as code. The factory defines the steps. The packages add the components.**
 
-This project lets an enterprise build its software factory from packages. One team defines the loops and steps of the factory. Other teams publish packages. Each installed package extends the steps that it names with its components: skills and instructions that the agent gets for the work, and validators and judges that check the result at the gate after the work.
+Baukasten is a pattern and a file format to define a software factory as code. Two files describe the factory: a `factory.yaml` defines its loops and steps, and a `contract.yaml` in each package says which steps the package extends. The files are in version control, and a package manager installs them. No one writes code to add a component to the factory.
+
+This lets an enterprise build its software factory from packages. One team defines the loops and steps of the factory. Other teams publish packages. Each installed package extends the steps that it names with its components: skills and instructions that the agent gets for the work, and validators and judges that check the result at the gate after the work.
 
 The factory itself is a package too. Thus a project gets a complete factory when it installs a set of packages: one package for the loops and steps, and one package for each thing that the factory can do.
 
 The pattern and its file format are named **Federated Gate Contracts (FGC)**. With FGC, each installed package tells the factory which steps it extends and how.
 
+FGC applies two known principles:
+
+- **Federated computational governance:** one team defines the frame. Each other team owns its rules. The engine enforces the rules automatically.
+- **Plug-in architecture:** the factory publishes its steps as extension points. Each package declares what it adds to them.
+
 > **Status:** early draft, version `fgc/v1alpha1`. The format can change. See [Status](#status).
+
+This repository contains the pattern and the format. For a working factory that is built with them, with an engine and five packages, see [Baukasten Factory](https://github.com/teoeter/baukasten-factory).
 
 ![A package extends a step of a software factory and attaches its checks to the gates](docs/diagrams/factory-apm-contract.svg)
 
@@ -52,6 +61,25 @@ The factory becomes a frame of steps, and the components come from packages. A t
 4. **Contracts federate.** Each package declares in a contract which steps it extends. A step gets all the components that the installed packages attach to it. There is no central list.
 
 A package can attach to each step of the factory. A package cannot add, remove, or reorder the steps of a factory that a different package or the project defines. Thus the team that operates the factory controls its shape, and the other teams control its content.
+
+## The factory as code
+
+Each part of the factory is a file that a team owns, reviews and versions:
+
+| File | Owner | Content |
+|---|---|---|
+| `factory.yaml` | The team that operates the factory | The loops, the steps, and the packages that each step requires |
+| `contract.yaml` | The team that owns the package | The components of the package, and the steps that they extend |
+| `apm.yml` | The project | The packages that the project installs |
+| `apm.lock.yaml` | APM | The installed version of each package, and the order of the packages |
+
+Thus a change to the factory is a change to a file:
+
+- To change the shape of the factory, the team that operates it changes `factory.yaml`.
+- To change what a step does or checks, the team that owns the package publishes a new version of the package.
+- To add or remove a component, the project adds or removes one line in `apm.yml`.
+
+Each of these changes has an author, a review and a version. The lockfile makes sure that two installations of the same project give the same factory.
 
 ## How it works
 
@@ -141,7 +169,7 @@ Thus a package brings each thing that it needs to work. The team that operates t
 
 ### A factory from packages
 
-A package can contain a `factory.yaml`. Such a package defines a factory: its loops, its steps, and the packages that each step relies on. This is the factory of the example in this repository, from the [`go-factory`](packages/go-factory/factory.yaml) package:
+A package can contain a `factory.yaml`. Such a package defines a factory: its loops, its steps, and the packages that each step relies on. This is the factory of [Baukasten Factory](https://github.com/teoeter/baukasten-factory), from its [`go-factory`](https://github.com/teoeter/baukasten-factory/blob/main/packages/go-factory/factory.yaml) package:
 
 ```yaml
 apiVersion: fgc/v1alpha1
@@ -187,11 +215,11 @@ dependencies:
 
 | Package | Extends | With |
 |---|---|---|
-| [`go-factory`](packages/go-factory) | No step. It defines the steps | The factory definition |
-| [`spec-as-code`](packages/spec-as-code) | `outer/specify`, `inner/verify`, `outer/review` | A skill to write specifications, validators for their structure, judges for their wording |
-| [`go-tdd`](packages/go-tdd) | `outer/plan`, `inner/implement`, `inner/verify`, `outer/build`, `outer/review` | Instructions to plan, implement and verify, with the Go toolchain as their tools. Validators that run the tests |
-| [`code-review`](packages/code-review) | `outer/review` | An instruction to review the change and a judge that gives a score to the code |
-| [`sign-off`](packages/sign-off) | `outer/release` | The approval of a person |
+| [`go-factory`](https://github.com/teoeter/baukasten-factory/tree/main/packages/go-factory) | No step. It defines the steps | The factory definition |
+| [`spec-as-code`](https://github.com/teoeter/baukasten-factory/tree/main/packages/spec-as-code) | `outer/specify`, `inner/verify`, `outer/review` | A skill to write specifications, validators for their structure, judges for their wording |
+| [`go-tdd`](https://github.com/teoeter/baukasten-factory/tree/main/packages/go-tdd) | `outer/plan`, `inner/implement`, `inner/verify`, `outer/build`, `outer/review` | Instructions to plan, implement and verify, with the Go toolchain as their tools. Validators that run the tests |
+| [`code-review`](https://github.com/teoeter/baukasten-factory/tree/main/packages/code-review) | `outer/review` | An instruction to review the change and a judge that gives a score to the code |
+| [`sign-off`](https://github.com/teoeter/baukasten-factory/tree/main/packages/sign-off) | `outer/release` | The approval of a person |
 
 Each package is a unit that you can add or remove:
 
@@ -233,11 +261,11 @@ The engine uses the `factory.yaml` of the project if there is one. If there is n
 |---|---|
 | Pattern and contract format | Draft, `fgc/v1alpha1` |
 | Contract schema | Available |
-| Reference engine | In development |
+| Reference engine | In development, in [Baukasten Factory](https://github.com/teoeter/baukasten-factory) |
 | Component type `approval`, for the decision of a person at a gate | Available |
 | A factory as a package, with `requires` for the packages that a step relies on | Available |
 | `requires` and `tools` in a contract | Available |
-| Example factory from packages: `go-factory`, `spec-as-code`, `go-tdd`, `code-review` and `sign-off` | Available |
+| Example factory from packages: `go-factory`, `spec-as-code`, `go-tdd`, `code-review` and `sign-off` | Available, in [Baukasten Factory](https://github.com/teoeter/baukasten-factory) |
 
 These questions are open:
 
@@ -250,3 +278,5 @@ These questions are open:
 - [Pattern and format reference](docs/federated-gate-contracts.md)
 - [Contract schema](schemas/contract.schema.yaml)
 - [Factory schema](schemas/factory.schema.yaml)
+- [Baukasten Factory](https://github.com/teoeter/baukasten-factory): a working factory with the reference engine and five packages
+- [Run the factory with its packages](https://github.com/teoeter/baukasten-factory/blob/main/docs/run-the-factory.md)

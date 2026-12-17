@@ -114,7 +114,7 @@ extends:
 | `extends[].on_fail` | `block` (default) fails the gate when a check in `with` fails; `warn` only reports. Allowed only when `with` names a validator or a judge |
 | `extends[].on_empty` | What happens to a check in `with` whose globs match no file: `fail` (default) or `skip`. Allowed only when `with` names a validator or a judge |
 
-The schema is the normative definition. A full example is the [`spec-as-code`](../packages/spec-as-code/contract.yaml) package.
+The schema is the normative definition. A full example is the [`spec-as-code`](https://github.com/teoeter/baukasten-factory/blob/main/packages/spec-as-code/contract.yaml) package.
 
 ### Extending a step
 
@@ -141,7 +141,7 @@ components:
 
 The host collects the tools of every skill and instruction of a step, each once, and puts them into the step brief. They apply to that step only, like the component that needs them. An entry is a permission rule of the harness that starts the agent. The format does not define the syntax of a rule, and it does not grant anything: the team that operates the factory decides in the harness which tools an agent gets, and can refuse any of them.
 
-The host that resolves the skills and instructions does not have to be the program that runs the agent. The reference engine resolves a step into a step brief (the instructions and skills, in order, with their content, and the tools they need) and the harness that launches the agent loads it. No harness ships with this repository yet. Until one loads the brief, a skill or an instruction is declared and resolved but has no effect at run time.
+The host that resolves the skills and instructions does not have to be the program that runs the agent. The reference engine resolves a step into a step brief (the instructions and skills, in order, with their content, and the tools they need) and the harness that launches the agent loads it. The reference engine is in the [Baukasten Factory](https://github.com/teoeter/baukasten-factory) repository, and its command `factory produce` is such a harness. Without a harness that loads the brief, a skill or an instruction is declared and resolved but has no effect at run time.
 
 ### Requiring a package
 
@@ -234,7 +234,7 @@ loops:
 | `steps[].loop` | Optional. A loop the step runs before its own gate. Such a step does no work of its own |
 | `steps[].requires` | Optional. Names of the packages the step relies on. Each must be installed and must add at least one check under `on_fail: block` to the gate of this step |
 
-The schema is the normative definition. A full example is the [`go-factory`](../packages/go-factory/factory.yaml) package.
+The schema is the normative definition. A full example is the [`go-factory`](https://github.com/teoeter/baukasten-factory/blob/main/packages/go-factory/factory.yaml) package.
 
 ### Where the definition comes from
 
@@ -302,7 +302,7 @@ go-factory/
 
 ## Building a factory from packages
 
-Because a package can extend any step and the factory is a package too, a complete factory is a list of dependencies. The example in this repository is built from five packages, and the project that uses it has no `factory.yaml` of its own:
+Because a package can extend any step and the factory is a package too, a complete factory is a list of dependencies. The example factory, [Baukasten Factory](https://github.com/teoeter/baukasten-factory), is built from five packages, and the project that uses it has no `factory.yaml` of its own:
 
 ```yaml
 # apm.yml
@@ -317,11 +317,11 @@ dependencies:
 
 | Package | Extends | With | Requires |
 |---|---|---|---|
-| [`go-factory`](../packages/go-factory) | No step: it defines them | The factory definition. Its steps require `spec-as-code`, `go-tdd` and `code-review` | |
-| [`spec-as-code`](../packages/spec-as-code) | `outer/specify`, `inner/verify`, `outer/review` | A skill for writing specs, validators for their structure, judges for their wording | |
-| [`go-tdd`](../packages/go-tdd) | `outer/plan`, `inner/implement`, `inner/verify`, `outer/build`, `outer/review` | Instructions for planning, implementing and verifying, with the Go toolchain as their tools. Validators that run the tests | `spec-as-code` |
-| [`code-review`](../packages/code-review) | `outer/review` | An instruction for the reviewing agent, a judge that scores the code against the specs | `spec-as-code`, `go-tdd` |
-| [`sign-off`](../packages/sign-off) | `outer/release` | The approval of a person | |
+| [`go-factory`](https://github.com/teoeter/baukasten-factory/tree/main/packages/go-factory) | No step: it defines them | The factory definition. Its steps require `spec-as-code`, `go-tdd` and `code-review` | |
+| [`spec-as-code`](https://github.com/teoeter/baukasten-factory/tree/main/packages/spec-as-code) | `outer/specify`, `inner/verify`, `outer/review` | A skill for writing specs, validators for their structure, judges for their wording | |
+| [`go-tdd`](https://github.com/teoeter/baukasten-factory/tree/main/packages/go-tdd) | `outer/plan`, `inner/implement`, `inner/verify`, `outer/build`, `outer/review` | Instructions for planning, implementing and verifying, with the Go toolchain as their tools. Validators that run the tests | `spec-as-code` |
+| [`code-review`](https://github.com/teoeter/baukasten-factory/tree/main/packages/code-review) | `outer/review` | An instruction for the reviewing agent, a judge that scores the code against the specs | `spec-as-code`, `go-tdd` |
+| [`sign-off`](https://github.com/teoeter/baukasten-factory/tree/main/packages/sign-off) | `outer/release` | The approval of a person | |
 
 Together they take a change request to specified, planned, tested and reviewed Go code, and wait for a person before release. Each package stays a unit of its own:
 

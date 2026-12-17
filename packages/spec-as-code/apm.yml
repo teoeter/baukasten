@@ -1,3 +1,0 @@
-name: spec-as-code
-version: 0.1.0
-description: Write specifications as code (use cases, business rules, actors). Extends a software factory's specify step with the skill and checks the specs at its gates through a Federated Gate Contract.
