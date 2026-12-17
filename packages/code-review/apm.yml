@@ -1,0 +1,3 @@
+name: code-review
+version: 0.1.0
+description: Review a change as a whole before it is released. Extends a software factory's review step with an instruction for the reviewing agent and a judge that scores the code against the specifications, through a Federated Gate Contract.

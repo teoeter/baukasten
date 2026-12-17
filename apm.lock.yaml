@@ -1,7 +1,43 @@
 lockfile_version: '1'
-generated_at: '2026-12-16T20:03:25.274750+00:00'
+generated_at: '2026-12-17T06:25:52.174480+00:00'
 apm_version: 0.27.0
 dependencies:
+- repo_url: _local/code-review
+  name: code-review
+  version: 0.1.0
+  package_type: apm_package
+  deployed_files:
+  - .claude/rules/code-review.md
+  deployed_file_hashes:
+    .claude/rules/code-review.md: sha256:b3d783c9775676117447af4e524b027d82c96cbbbe3a1287c7d829ace1c6b30a
+  source: local
+  local_path: ./packages/code-review
+- repo_url: _local/go-factory
+  name: go-factory
+  version: 0.1.0
+  package_type: invalid
+  source: local
+  local_path: ./packages/go-factory
+- repo_url: _local/go-tdd
+  name: go-tdd
+  version: 0.1.0
+  package_type: apm_package
+  deployed_files:
+  - .claude/rules/go-tdd-implement.md
+  - .claude/rules/go-tdd-plan.md
+  - .claude/rules/go-tdd-verify.md
+  deployed_file_hashes:
+    .claude/rules/go-tdd-implement.md: sha256:df727ed4ea550f3b20704c9b444b63d755b27bc0b85e1300a86ac8cd4b79a3ea
+    .claude/rules/go-tdd-plan.md: sha256:884780879e6cc291d71ef18ea7d0d7757e8b13cb46231446014373e8f183e837
+    .claude/rules/go-tdd-verify.md: sha256:0c41f148ee543c255f97bb8fe8f4c44e4bb478bae20c343cc10199b65f195e75
+  source: local
+  local_path: ./packages/go-tdd
+- repo_url: _local/sign-off
+  name: sign-off
+  version: 0.1.0
+  package_type: invalid
+  source: local
+  local_path: ./packages/sign-off
 - repo_url: _local/spec-as-code
   name: spec-as-code
   version: 0.1.0
@@ -20,6 +56,42 @@ dependencies:
   source: local
   local_path: ./packages/spec-as-code
 deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/rules/code-review.md
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/code-review
+  active_owner: ./packages/code-review
+  content_hash: sha256:b3d783c9775676117447af4e524b027d82c96cbbbe3a1287c7d829ace1c6b30a
+- kind: project-relative
+  target: claude
+  value: .claude/rules/go-tdd-implement.md
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/go-tdd
+  active_owner: ./packages/go-tdd
+  content_hash: sha256:df727ed4ea550f3b20704c9b444b63d755b27bc0b85e1300a86ac8cd4b79a3ea
+- kind: project-relative
+  target: claude
+  value: .claude/rules/go-tdd-plan.md
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/go-tdd
+  active_owner: ./packages/go-tdd
+  content_hash: sha256:884780879e6cc291d71ef18ea7d0d7757e8b13cb46231446014373e8f183e837
+- kind: project-relative
+  target: claude
+  value: .claude/rules/go-tdd-verify.md
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/go-tdd
+  active_owner: ./packages/go-tdd
+  content_hash: sha256:0c41f148ee543c255f97bb8fe8f4c44e4bb478bae20c343cc10199b65f195e75
 - kind: project-relative
   target: claude
   value: .claude/skills/spec-as-code

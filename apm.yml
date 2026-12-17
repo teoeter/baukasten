@@ -6,5 +6,16 @@ targets:
 - claude
 dependencies:
   apm:
+  # The factory itself: its loops and steps, and the packages each step
+  # relies on. This workspace has no factory.yaml of its own.
+  - ./packages/go-factory
+  # Writes the specs and checks them.
   - ./packages/spec-as-code
+  # Plans, implements and verifies the code.
+  - ./packages/go-tdd
+  # Reviews the change as a whole.
+  - ./packages/code-review
+  # Asks a person before release. Remove this line to run the factory
+  # without one.
+  - ./packages/sign-off
   mcp: []

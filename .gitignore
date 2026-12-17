@@ -56,3 +56,5 @@ PLAN.md
 /specs/
 docs/run-the-factory.md
 docs/superpowers/
+# Runner settings that a factory package ships: implementation, not published
+packages/*/runner.yaml

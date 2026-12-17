@@ -4,6 +4,11 @@ apiVersion: fgc/v1alpha1
 kind: Contract
 package: go-tdd
 
+# The plan and the tests cite the use cases that spec-as-code writes under
+# specs/use-cases/. Without that package there is nothing to plan from, so a
+# factory that installs this package without it is rejected.
+requires: [spec-as-code]
+
 # What this package contributes. An instruction lives in
 # .apm/instructions/<id>.instructions.md, a check in checks/<id>/.
 components:
@@ -14,10 +19,14 @@ components:
   go-tdd-implement:
     type: instruction
     description: How to implement a plan in app/, tests first.
+    # The instruction tells the agent to run the Go toolchain. The factory
+    # gives these tools to the agent of each step that loads the instruction.
+    tools: ["Bash(go *)", "Bash(gofmt *)"]
 
   go-tdd-verify:
     type: instruction
     description: How to verify the code against the specs and repair it.
+    tools: ["Bash(go *)", "Bash(gofmt *)"]
 
   plan-coverage:
     type: validator
@@ -65,4 +74,10 @@ extends:
   # to work with the findings.
   - loop: outer
     step: build
+    with: [go-test, use-case-tests]
+
+  # A review can change code. Its gate runs the tests again, so a repair
+  # made there cannot break what the build gate accepted.
+  - loop: outer
+    step: review
     with: [go-test, use-case-tests]

@@ -4,10 +4,19 @@
 # each loop. Contracts extend a step and the gate it ends in, so the pair
 # (loop id, step id) is the address an entry of a contract's `extends` names.
 #
+# The file is at the root of a workspace or at the root of a package. A
+# factory that a package ships is installed and versioned like every other
+# package. The host uses the factory.yaml of the workspace when there is one,
+# and else the factory.yaml of the one installed package that ships one.
+#
 # Checked by the host because a schema cannot express them:
 #   1. entry names a loop defined under loops.
 #   2. Step ids are unique within a loop.
 #   3. A step's loop names a loop defined under loops, without cycles.
+#   4. Every package a step names under requires is installed and adds at
+#      least one check under `on_fail: block` to the gate of that step.
+#   5. When the workspace has no factory.yaml, exactly one installed package
+#      ships one.
 
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: urn:fgc:schema:factory:v1alpha1
@@ -41,6 +50,11 @@ $defs:
     type: string
     pattern: "^[a-z][a-z0-9-]*$"
 
+  package:
+    description: Name of a package, as in its apm.yml.
+    type: string
+    pattern: "^[a-z0-9][a-z0-9._-]*$"
+
   loop:
     type: object
     additionalProperties: false
@@ -67,3 +81,15 @@ $defs:
       loop:
         description: Id of a loop this step runs before its own gate.
         $ref: "#/$defs/id"
+      requires:
+        description: >-
+          Names of the packages this step relies on. A gate with no checks
+          passes, so a step whose package was removed would pass unchecked.
+          The host rejects the installation unless each package named here is
+          installed and adds at least one check under `on_fail: block` to the
+          gate of this step.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: "#/$defs/package"

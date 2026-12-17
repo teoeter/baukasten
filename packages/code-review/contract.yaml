@@ -1,0 +1,32 @@
+# Federated Gate Contract for the code-review package.
+# Specification: schemas/contract.schema.yaml (fgc/v1alpha1)
+apiVersion: fgc/v1alpha1
+kind: Contract
+package: code-review
+
+# This package reviews what two other packages produce: the use cases that
+# spec-as-code writes under specs/ and the Go code that go-tdd writes under
+# app/. A factory without them is rejected when it is validated.
+requires: [spec-as-code, go-tdd]
+
+components:
+  code-review:
+    type: instruction
+    description: How to review a change against its specification and repair what the review finds.
+    # The reviewer runs the tests after each repair.
+    tools: ["Bash(go *)", "Bash(gofmt *)"]
+
+  code-quality:
+    type: judge
+    description: The code does what the use cases say, and a person can read it.
+    artifacts: ["specs/use-cases/*.md", "specs/business-rules/*.md", "app/**/*.go"]
+    judge:
+      rubric: checks/code-quality/rubric.md
+      threshold: 0.75
+
+extends:
+  # The review step reads the change as a whole. The judge scores the result
+  # at the gate; when it fails, its findings go back to the reviewing agent.
+  - loop: outer
+    step: review
+    with: [code-review, code-quality]

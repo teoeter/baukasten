@@ -1,0 +1,49 @@
+# The loops and steps of a software factory for Go, shipped as a package.
+# Specification: schemas/factory.schema.yaml (fgc/v1alpha1)
+#
+# This package defines the shape of the factory and nothing else. What the
+# factory can do comes from the packages installed beside it: each one
+# extends the steps below through its contract. A workspace that installs
+# this package needs no factory.yaml of its own.
+apiVersion: fgc/v1alpha1
+kind: Factory
+name: go-factory
+entry: outer
+
+loops:
+  outer:
+    description: One change, from specification to production and back.
+    steps:
+      - id: specify
+        description: Write the specification of the change.
+        # A gate with no checks passes. `requires` names the packages this
+        # step relies on, so the factory does not start without them.
+        requires: [spec-as-code]
+      - id: plan
+        description: Plan how the code gets from where it is to what the specification says.
+        requires: [go-tdd]
+      - id: build
+        description: Build the change. Runs the inner loop.
+        loop: inner
+        requires: [go-tdd]
+      - id: review
+        description: Review the change as a whole.
+        requires: [code-review]
+      # No package is required here. Install `sign-off` and the factory waits
+      # for a person before release. Leave it out and the factory runs
+      # without one.
+      - id: release
+        description: Release the change.
+      - id: observe
+        description: Watch the change in production.
+
+  inner:
+    description: The work on the code, repeated until its gates pass.
+    steps:
+      - id: implement
+        description: Write the tests and the code of the plan.
+      - id: verify
+        description: Check the code against the specification and repair it.
+        requires: [go-tdd]
+      - id: refine
+        description: Simplify the code without changing what it does.

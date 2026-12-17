@@ -1,0 +1,3 @@
+name: go-factory
+version: 0.1.0
+description: A software factory for Go, as a package. Ships the factory definition, the loops and steps from specification to release, and names the packages each step relies on. Install it with those packages to get the whole factory.

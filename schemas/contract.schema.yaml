@@ -6,9 +6,9 @@
 # and instructions for a step's work, validators, judges and approvals for a
 # step's gate.
 # `extends` names the steps the package extends and the components each step
-# gets.
+# gets. `requires` names the packages this one works only together with.
 #
-# The schema covers structure. Five rules need the surrounding project or the
+# The schema covers structure. Six rules need the surrounding project or the
 # type of a referenced component, and are checked by the host instead. This
 # list is the canonical one; the design specification and the pattern
 # reference repeat it.
@@ -18,6 +18,8 @@
 #   4. Every skill and instruction under components is one the package ships.
 #   5. on_fail and on_empty appear only on an entry of extends whose `with`
 #      names at least one validator, judge or approval.
+#   6. Every package under requires is installed, and none is the package
+#      itself.
 
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: urn:fgc:schema:contract:v1alpha1
@@ -45,10 +47,24 @@ properties:
     description: Name of the APM package that ships this contract. Must equal `name` in its apm.yml.
     $ref: "#/$defs/name"
 
+  requires:
+    description: >-
+      Names of the packages this package works only together with, for
+      example because its checks read the files that their skills write. The
+      host rejects the installation while one of them is missing. Whether
+      the package manager also installs them is its concern: a package can
+      name the same packages as dependencies in its apm.yml.
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      $ref: "#/$defs/name"
+
   components:
     description: >-
       Everything this package contributes to a factory, keyed by component
-      id. A component is a skill, an instruction, a validator or a judge.
+      id. A component is a skill, an instruction, a validator, a judge or an
+      approval.
     type: object
     minProperties: 1
     propertyNames:
@@ -84,9 +100,9 @@ $defs:
   component:
     description: >-
       One component. A skill and an instruction are guidance for the step's
-      work and carry no further fields: the id `<id>` resolves to
-      `.apm/skills/<id>/SKILL.md` or `.apm/instructions/<id>.instructions.md`
-      in the package root. A validator and a judge are checks for the step's
+      work: the id `<id>` resolves to `.apm/skills/<id>/SKILL.md` or
+      `.apm/instructions/<id>.instructions.md` in the package root. They can
+      carry `tools` and no other field. A validator and a judge are checks for the step's
       gate. A validator is deterministic code and must carry `artifacts` and
       `run`. A judge is an LLM scoring against a rubric and must carry
       `artifacts` and `judge`. An approval is the sign-off of a person on
@@ -121,6 +137,22 @@ $defs:
           minLength: 1
           not:
             pattern: "^/|(^|/)\\.\\.(/|$)"
+      tools:
+        description: >-
+          For a skill or an instruction only. The tools the agent needs to
+          follow it, beyond reading and editing files: for example the
+          toolchain that the instruction tells the agent to run. Each entry
+          is a permission rule of the harness that starts the agent, such as
+          `Bash(go *)`; the format does not define their syntax. The host
+          puts the tools of every skill and instruction of a step into the
+          step brief. The team that operates the factory decides in the
+          harness which of them an agent gets.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
       run:
         $ref: "#/$defs/run"
       judge:
@@ -145,6 +177,7 @@ $defs:
           required: [artifacts, run]
           properties:
             judge: false
+            tools: false
       - if:
           required: [type]
           properties:
@@ -154,6 +187,7 @@ $defs:
           required: [artifacts, judge]
           properties:
             run: false
+            tools: false
       - if:
           required: [type]
           properties:
@@ -164,6 +198,7 @@ $defs:
           properties:
             run: false
             judge: false
+            tools: false
 
   run:
     description: How to execute a validator.
